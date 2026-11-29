@@ -977,7 +977,8 @@ declare namespace Phoenix {
       })
     /// Text shown masked, and replaced with `[redacted]` in the plugin's log lines.
     | (SpecBase & { type: "secret"; default?: string; onChange?(value: string): void })
-    /// One of a fixed list, shown as rows with a checkmark. Defaults to the first option.
+    /// One of a fixed list, shown as rows with a checkmark. Defaults to the first option. The
+    /// plugin may assign the setting another option to move the checkmark, which skips `onChange`.
     | (SpecBase & {
         type: "select";
         options: readonly { value: string; label?: string }[];
@@ -999,7 +1000,9 @@ declare namespace Phoenix {
         : never;
 
   type SettingValues<S> = {
-    readonly [K in keyof S as S[K] extends { type: "button" } ? never : K]: SettingValue<S[K]>;
+    readonly [K in keyof S as S[K] extends { type: "button" | "select" } ? never : K]: SettingValue<S[K]>;
+  } & {
+    -readonly [K in keyof S as S[K] extends { type: "select" } ? K : never]: SettingValue<S[K]>;
   };
 
   interface Settings {
