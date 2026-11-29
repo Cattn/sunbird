@@ -1652,6 +1652,15 @@ declare namespace Phoenix {
     /// mobile; no-op on desktop). Absent on runtimes from before it. Call the returned function
     /// to re-enable haptics.
     disableHaptics?(): Remover;
+    /// Open Android's file picker and save a TTF or OTF for this plugin. Resolves false on cancel.
+    importFont?(): Promise<boolean>;
+    /// Puts the imported font or Android's own face in place of Discord's UI font (gg sans), or
+    /// leaves Discord's with "discord". Text drawn from then on uses it; text already on screen
+    /// changes once Discord restarts, so a switch back to "discord" applies only then. The import
+    /// stays saved, so "imported" can be picked again later. Resolves true once applied.
+    setDefaultFont?(selection: "discord" | "system" | "imported"): Promise<boolean>;
+    /// Relaunches Discord (Android only), and throws if it could not.
+    restart?(): void;
     /// Copies `text` to the device clipboard.
     copy(text: string): void;
     /// Opens an `https://`, `http://` or `discord://` link in the default browser, and throws for
